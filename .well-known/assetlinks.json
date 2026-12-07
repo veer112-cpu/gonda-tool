@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.veer112_cpu.twa",
+        "sha256_cert_fingerprints": ["4E:8D:CA:E2:D6:26:78:B3:9C:CB:76:66:9D:58:A7:44:91:7C:E2:0E:73:A6:24:DA:E6:0D:38:9E:2B:A2:6E:48"]
+      }
+    }]

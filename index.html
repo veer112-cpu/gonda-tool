@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Colonelganj ATR</title>
+<meta name="theme-color" content="#0d6b57">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Colonelganj ATR">
+<style>
+:root{--bg:#eef2f0;--surface:#fff;--ink:#14201b;--muted:#53635b;--line:#d3dcd7;--accent:#0d6b57;--accent-ink:#fff;--soft:#dcefe9;--bad:#b42318;--good:#2f7d32;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1,h2,h3{margin:0;font-weight:800}h1{font-size:20px}h2{font-size:17px}h3{font-size:15px}
+.hdr{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hdr .sub{font-size:12px;opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.muted{color:var(--muted)}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+input,select,textarea{font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:80px;resize:vertical}
+.btn{font:inherit;font-weight:800;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:11px 16px;border-radius:8px;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--accent)}.btn.sm{padding:6px 12px;font-size:13px}
+.hdr .btn{background:transparent;color:#fff;border-color:#fff}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tabs{display:flex;gap:6px}.tab{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;gap:6px}.seg button{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.item{border:2px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--surface);text-align:left;font:inherit;color:inherit;width:100%}
+.item:hover{border-color:var(--accent)}
+.item .t{font-weight:800}.item .s{color:var(--muted);font-size:13px}
+.os{color:var(--bad);font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 14px}
+.facts .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}.facts .v{font-weight:800;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:800;font-size:12px}
+.pill.bad{background:#fde8e6;color:var(--bad)}.pill.good{background:#e3f3e4;color:var(--good)}.pill.amb{background:#fbf0dc;color:var(--amber)}
+.gps{font-size:13px}
+.blk{border:2px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chk{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.chk input{width:22px;height:22px;accent-color:var(--accent)}
+.banner{border-left:5px solid var(--amber);background:#fbf0dc;padding:10px 12px;border-radius:6px;font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:11px 16px;border-radius:8px;font-weight:800;z-index:50;max-width:calc(100vw - 24px)}
+.hist{font-size:13px;border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div><h1>COLONELGANJ ATR</h1><div class="sub">EDD Colonelganj · Field ATR</div></div>
+    <div class="row" style="flex:0 0 auto"><span id="who" style="font-weight:800"></span><button class="btn sm" id="btnOut" type="button" hidden>Logout</button></div>
+  </header>
+
+  <div class="banner" id="setupMsg" hidden>This page is not connected to the Google Sheet yet. The admin must paste the Apps Script web app link into index.html (line marked API_URL).</div>
+  <div class="banner" id="queueMsg" hidden></div>
+
+  <!-- login -->
+  <section class="card" id="vLogin" hidden>
+    <h2>Staff login</h2>
+    <p class="muted">Use the name and PIN given by your office.</p>
+    <div class="grid">
+      <label>Name<input id="lName" autocomplete="username" placeholder="Your name"></label>
+      <label>PIN<input id="lPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"></label>
+    </div>
+    <div style="margin-top:12px"><button class="btn" id="btnLogin" type="button" style="width:100%">Login</button></div>
+  </section>
+
+  <!-- main -->
+  <div id="vMain" hidden style="display:flex;flex-direction:column;gap:12px">
+    <div class="tabs"><button class="tab on" data-v="new" type="button">New ATR</button><button class="tab" data-v="mine" type="button">My ATRs</button></div>
+
+    <section id="pNew" style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <h2>Find consumer</h2>
+        <div class="row" style="margin-top:8px"><label style="flex:3 1 200px">Account ID, mobile, meter no or name<input id="q" type="search" placeholder="At least 3 characters" enterkeyhint="search"></label><button class="btn" id="btnFind" type="button" style="flex:1 1 90px">Find</button></div>
+        <div class="res" id="results"></div>
+        <div class="row" style="margin-top:10px;align-items:center"><span class="muted" id="listInfo" style="flex:3 1 200px;font-size:13px"></span><button class="btn ghost sm" id="btnSS" type="button" style="flex:0 0 auto">My substations</button><button class="btn ghost sm" id="btnList" type="button" style="flex:0 0 auto">Update consumer list</button></div>
+        <div id="ssBox" class="blk" hidden style="margin-top:10px">
+          <h3>Choose your substation(s)</h3>
+          <p class="muted" style="margin:0;font-size:13px">Only these consumers are kept on this phone, so search is fast and works without internet.</p>
+          <div id="ssList" style="display:flex;flex-direction:column;gap:6px"></div>
+          <button class="btn" id="btnSSsave" type="button">Save and download</button>
+        </div>
+      </div>
+
+      <div class="card" id="cCard" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 id="cTitle"></h2><button class="btn ghost sm" id="btnChange" type="button" style="flex:0 0 auto">Change</button></div>
+        <div class="facts" id="cFacts" style="margin-top:10px"></div>
+        <div id="cHist" class="hist"></div>
+      </div>
+
+      <div class="card" id="fCard" hidden>
+        <h2>ATR</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+          <div class="seg" id="tType"><button type="button" data-t="Site visit" class="on">Site visit</button><button type="button" data-t="Calling">Calling</button></div>
+
+          <!-- SITE VISIT -->
+          <div id="bSite" class="blk">
+            <h3>Site report</h3>
+            <label>Site status<select id="sStatus"></select></label>
+            <label data-show="paid" hidden>Amount paid (₹)<input type="number" id="sPaid" inputmode="numeric" min="0"></label>
+            <label data-show="promise" hidden>Will pay by (date)<input type="date" id="sPromise"></label>
+            <label>Photo (optional)<input type="file" id="fPhoto" accept="image/*" capture="environment"></label>
+            <h3 style="margin-top:4px">Field tagging</h3>
+            <div class="gps muted" id="gps">Location: not tagged</div>
+            <button class="btn ghost" id="btnGps" type="button">Tag consumer location (GPS)</button>
+            <div class="grid">
+              <label>Correct mobile number<input id="tMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits, if different"></label>
+              <label>Father / husband name<input id="tFather" placeholder="As told at site"></label>
+              <label>Village name<input id="tVillage" placeholder="Village / mohalla"></label>
+            </div>
+            <label class="chk"><input type="checkbox" id="sCall"> Calling was also done for this consumer</label>
+          </div>
+
+          <!-- CALLING (own ATR, or part of the site report) -->
+          <div id="bCall" class="blk" hidden>
+            <h3>Calling details</h3>
+            <label>Mobile number<select id="cMob">
+              <option value="Correct (call connected)">Correct (call connected)</option>
+              <option value="Wrong number">Wrong number</option>
+              <option value="Not reachable">Not reachable</option>
+              <option value="Switched off">Switched off</option>
+              <option value="Not picked">Rang, not picked</option>
+            </select></label>
+            <label id="lNewMob" hidden>Correct mobile number<input id="cNewMob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits, if found"></label>
+            <div id="bTalk" style="display:flex;flex-direction:column;gap:10px">
+              <label>Call outcome<select id="cOut">
+                <option>Will pay</option><option>Needs time</option><option>Already paid</option>
+                <option>Billing issue</option><option>Refused to pay</option><option>Other</option>
+              </select></label>
+              <div class="grid">
+                <label id="lProm">Will pay by (date)<input type="date" id="cPromise"></label>
+                <label id="lPromAmt">Amount promised (₹)<input type="number" id="cPromAmt" inputmode="numeric" min="0"></label>
+                <label id="lTime" hidden>Time needed<select id="cTime"><option>Within 7 days</option><option>Within 15 days</option><option>Within 1 month</option><option>More than 1 month</option><option>Not sure</option></select></label>
+              </div>
+              <label class="chk"><input type="checkbox" id="cBill"> Consumer reports a billing issue</label>
+              <div id="bBill" hidden class="grid">
+                <label>Billing issue type<select id="cBillType">
+                  <option>Excess / wrong bill</option><option>Meter reading wrong</option><option>Meter faulty / burnt</option>
+                  <option>Bill not received</option><option>Payment not updated</option><option>Name / address change</option>
+                  <option>Load change</option><option>Duplicate connection</option><option>Other</option>
+                </select></label>
+                <label style="grid-column:1/-1">Billing issue details<textarea id="cBillDet" placeholder="What the consumer says is wrong"></textarea></label>
+              </div>
+              <label>What was discussed<textarea id="cTalk" placeholder="Short note of the conversation"></textarea></label>
+            </div>
+          </div>
+
+          <label>Remarks (optional)<textarea id="fRemarks" placeholder="Anything else"></textarea></label>
+          <button class="btn" id="btnSubmit" type="button">Submit ATR</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pMine" class="card" hidden>
+      <div class="row" style="justify-content:space-between;align-items:center"><h2>My ATRs (last 2 days, this phone)</h2></div>
+      <div class="res" id="mine"></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ====== SETTING: paste your Apps Script web app link between the quotes ====== */
+const API_URL = "https://script.google.com/macros/s/AKfycbzl2Gs_bvqdbWw0j4F1hsu6UBBQYYambMGmJyrbctMJa1PbSbE0W9ieUgzT5HgW-2tp/exec";
+/* ============================================================================ */
+
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(+n||0).toLocaleString("en-IN");
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3500);}
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+const SITE=["PAID","Promised to pay","Needs time","Consumer met, no payment","TD (temporarily disconnected)","PD (permanently disconnected)","LOCK (premises locked)","THEFT","Consumer not found","Other"];
+const CONNECTED=/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
+
+let USER=LS.get("gatr-user",null), CUR=null, TYPE="Site visit", POS=null;
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* many staff at once: a busy server is retried twice after a short random wait */
+async function api(action,data,tries){
+  tries=tries==null?2:tries;
+  const body=JSON.stringify(Object.assign({action,name:USER&&USER.name,pin:USER&&USER.pin},data||{}));
+  let j;
+  try{const r=await fetch(API_URL,{method:"POST",body,redirect:"follow"});
+    if(r.status===429||r.status>=500)throw new Error("busy");
+    j=await r.json();}
+  catch(e){if(tries>0){await wait(1500+Math.random()*3000);return api(action,data,tries-1);}throw e;}
+  if(!j.ok){
+    if((j.busy||/busy|too many|invoked|timed out|try again/i.test(j.error||""))&&tries>0){await wait(1500+Math.random()*3000);return api(action,data,tries-1);}
+    const e=new Error(j.error||"Server error");e.server=!j.busy;throw e;}
+  return j;
+}
+
+/* consumer list kept on the phone (IndexedDB), searched on the phone */
+const DB={db:null,open(){return this.db||(this.db=new Promise(res=>{try{const q=indexedDB.open("gatr",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch(e){res(null);}}));},
+  async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const r=d.transaction("kv").objectStore("kv").get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);}catch(e){res(null);}});},
+  async set(k,v){const d=await this.open();if(!d)return false;return new Promise(res=>{try{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false);}catch(e){res(false);}});}};
+let LIST=null;   // {ver, got, rows:[[id,name,mobile,meter,addr,ss,feeder,tariff,load,os,lpDate,lpAmt]]}
+const toObj=r=>({id:r[0],name:r[1],mobile:r[2],meter:r[3],addr:r[4],ss:r[5],feeder:r[6],tariff:r[7],load:r[8],os:parseFloat(String(r[9]).replace(/[^0-9.\-]/g,""))||0,lpDate:r[10],lpAmt:parseFloat(String(r[11]).replace(/[^0-9.\-]/g,""))||0});
+let MYSS=LS.get("gatr-ss",[]);
+function paintList(){$("#listInfo").textContent=LIST&&LIST.rows&&LIST.rows.length?"On this phone: "+LIST.rows.length.toLocaleString("en-IN")+" consumers of "+(LIST.ss&&LIST.ss.length?LIST.ss.join(", "):"all substations")+" (sheet "+LIST.ver+"). Search works without internet.":"Consumer list not on this phone yet. Choose your substation(s).";}
+async function chooseSS(){
+  const box=$("#ssBox"),list=$("#ssList");box.hidden=false;list.innerHTML='<div class="muted">Loading substations…</div>';
+  try{const j=await api("sslist");
+    if(!j.list.length){list.innerHTML='<div class="muted">No consumers in the sheet yet. Ask the admin to send the list.</div>';return;}
+    list.innerHTML=j.list.map(([n,c])=>'<label class="chk"><input type="checkbox" value="'+esc(n)+'"'+(MYSS.includes(n)?" checked":"")+'> '+esc(n)+' <span class="muted" style="font-size:13px">('+Number(c).toLocaleString("en-IN")+')</span></label>').join("");}
+  catch(e){list.innerHTML='<div class="muted">'+esc(e.server?e.message:"No internet. Try again.")+'</div>';}
+}
+$("#btnSS").onclick=()=>{if($("#ssBox").hidden)chooseSS();else $("#ssBox").hidden=true;};
+$("#btnSSsave").onclick=()=>{const sel=[...document.querySelectorAll("#ssList input:checked")].map(i=>i.value);
+  if(!sel.length){toast("Choose at least one substation");return;}MYSS=sel;LS.set("gatr-ss",MYSS);$("#ssBox").hidden=true;loadList(true);};
+async function loadList(force){
+  if(!LIST)LIST=await DB.get("list");paintList();
+  if(!USER||!CONNECTED)return;
+  if(!MYSS.length){chooseSS();return;}
+  const same=LIST&&LIST.rows&&LIST.rows.length&&JSON.stringify(LIST.ss||[])===JSON.stringify(MYSS);
+  if(!force&&same&&Date.now()-LIST.got<12*3600e3)return;
+  $("#btnList").disabled=true;$("#listInfo").textContent="Downloading consumers of "+MYSS.join(", ")+"…";
+  try{const j=await api("consumers",{ss:MYSS});LIST={ver:j.data.ver,got:Date.now(),ss:MYSS,rows:j.data.rows};await DB.set("list",LIST);toast(LIST.rows.length.toLocaleString("en-IN")+" consumers saved on this phone");}
+  catch(e){if(force)toast(e.server?e.message:"No internet. Try again later.");}
+  finally{$("#btnList").disabled=false;paintList();}
+}
+
+/* ----- views ----- */
+function show(){
+  $("#setupMsg").hidden=CONNECTED;
+  const inside=!!USER;
+  $("#vLogin").hidden=inside;$("#vMain").hidden=!inside;$("#btnOut").hidden=!inside;
+  $("#who").textContent=inside?USER.name:"";
+  paintQueue();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  $("#pNew").hidden=b.dataset.v!=="new";$("#pMine").hidden=b.dataset.v!=="mine";
+  if(b.dataset.v==="mine")loadMine();
+});
+
+/* ----- login ----- */
+$("#btnLogin").onclick=async()=>{
+  const name=$("#lName").value.trim(),pin=$("#lPin").value.trim();
+  if(!name||!pin){toast("Enter name and PIN");return;}
+  if(!CONNECTED){toast("Page not connected yet. Ask the admin.");return;}
+  $("#btnLogin").disabled=true;
+  try{USER={name,pin};const j=await api("login");USER={name:j.user.name,pin};LS.set("gatr-user",USER);show();flush();loadList(true);}
+  catch(e){USER=null;toast(e.server?e.message:"No internet. Try again.");}
+  finally{$("#btnLogin").disabled=false;}
+};
+$("#btnOut").onclick=()=>{USER=null;LS.set("gatr-user",null);CUR=null;show();};
+
+/* ----- search ----- */
+async function find(){
+  const q=$("#q").value.trim();if(q.length<3){toast("Type at least 3 characters");return;}
+  const box=$("#results");box.innerHTML='<div class="muted">Searching…</div>';
+  try{
+    let j;
+    if(LIST&&LIST.rows&&LIST.rows.length){const t=q.toLowerCase(),out=[];
+      for(const r of LIST.rows){if(String(r[0]).toLowerCase().includes(t)||String(r[2]).includes(t)||String(r[3]).toLowerCase().includes(t)||String(r[1]).toLowerCase().includes(t)){out.push(toObj(r));if(out.length>=30)break;}}
+      j={rows:out};}
+    else j=await api("search",{q});
+    if(!j.rows.length){box.innerHTML='<div class="muted">No consumer found.</div>';return;}
+    box.innerHTML=j.rows.map((r,i)=>'<button class="item" type="button" data-i="'+i+'"><div class="t">'+esc(r.name||"—")+' · '+esc(r.id)+'</div><div class="s">'+esc(r.ss)+(r.feeder?" · "+esc(r.feeder):"")+(r.mobile?" · "+esc(r.mobile):"")+' · <span class="os">'+inr(r.os)+'</span></div></button>').join("");
+    box.querySelectorAll(".item").forEach(b=>b.onclick=()=>pick(j.rows[+b.dataset.i]));
+  }catch(e){box.innerHTML='<div class="muted">'+esc(e.server?e.message:"No internet. Try again.")+'</div>';}
+}
+$("#btnFind").onclick=find;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")find();});
+
+function pick(r){
+  CUR=r;$("#results").innerHTML="";
+  $("#cTitle").textContent=(r.name||"—")+" · "+r.id;
+  const f=(k,v)=>'<div><div class="k">'+k+'</div><div class="v">'+(v===""||v==null?"—":v)+'</div></div>';
+  $("#cFacts").innerHTML=f("Outstanding",'<span class="os">'+inr(r.os)+'</span>')+f("Mobile",r.mobile?'<a href="tel:'+esc(r.mobile)+'">'+esc(r.mobile)+'</a>':"")+f("Meter no",esc(r.meter))+f("Substation",esc(r.ss))+f("Feeder",esc(r.feeder))+f("Tariff / load",esc(r.tariff)+(r.load?" · "+esc(r.load)+" kW":""))+f("Last payment",r.lpDate?esc(r.lpDate)+" · "+inr(r.lpAmt):"Never")+f("Address",esc(r.addr));
+  $("#cCard").hidden=false;$("#fCard").hidden=false;$("#q").value="";
+  resetForm();
+  $("#cHist").innerHTML='<span class="muted">Loading earlier ATRs…</span>';
+  api("history",{id:r.id}).then(j=>{$("#cHist").innerHTML=j.rows.length?"<b>Earlier ATRs</b><br>"+j.rows.map(a=>esc(a.at)+" · "+esc(a.type)+": <b>"+esc(a.status)+"</b>"+(a.remarks?" · "+esc(a.remarks):"")+" · "+esc(a.staff)).join("<br>"):'<span class="muted">No earlier ATR.</span>';})
+    .catch(()=>{$("#cHist").innerHTML="";});
+  $("#cCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#btnChange").onclick=()=>{CUR=null;$("#cCard").hidden=true;$("#fCard").hidden=true;$("#q").focus();};
+
+/* ----- form ----- */
+const v=id=>$("#"+id).value.trim();
+function setType(t){TYPE=t;document.querySelectorAll("#tType button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  $("#bSite").hidden=t!=="Site visit";syncCall();if(t==="Site visit"&&!POS)getGps();}
+document.querySelectorAll("#tType button").forEach(b=>b.onclick=()=>setType(b.dataset.t));
+$("#sStatus").innerHTML=SITE.map(s=>"<option>"+esc(s)+"</option>").join("");
+function syncSite(){const s=$("#sStatus").value;document.querySelector('[data-show="paid"]').hidden=s!=="PAID";document.querySelector('[data-show="promise"]').hidden=!/Promised|Needs time/.test(s);}
+$("#sStatus").onchange=syncSite;
+function syncCall(){
+  const on=TYPE==="Calling"||$("#sCall").checked;$("#bCall").hidden=!on;
+  const mob=$("#cMob").value,ok=/^Correct/.test(mob);
+  $("#lNewMob").hidden=mob!=="Wrong number";$("#bTalk").hidden=!ok;
+  const out=$("#cOut").value;
+  $("#lProm").hidden=!/Will pay|Needs time/.test(out);$("#lPromAmt").hidden=!/Will pay|Needs time/.test(out);$("#lTime").hidden=out!=="Needs time";
+  if(out==="Billing issue")$("#cBill").checked=true;
+  $("#bBill").hidden=!$("#cBill").checked;
+}
+["sCall","cMob","cOut","cBill"].forEach(id=>$("#"+id).addEventListener("change",syncCall));
+function resetForm(){
+  ["sPaid","sPromise","tMobile","tFather","tVillage","cNewMob","cPromise","cPromAmt","cBillDet","cTalk","fRemarks"].forEach(id=>$("#"+id).value="");
+  $("#fPhoto").value="";$("#sCall").checked=false;$("#cBill").checked=false;$("#sStatus").selectedIndex=0;$("#cMob").selectedIndex=0;$("#cOut").selectedIndex=0;
+  POS=null;$("#gps").textContent="Location: not tagged";syncSite();setType(TYPE);
+}
+
+function getGps(){
+  POS=null;$("#gps").textContent="Location: taking…";
+  if(!navigator.geolocation){$("#gps").textContent="Location: not available on this phone";return;}
+  navigator.geolocation.getCurrentPosition(p=>{POS={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)};
+    $("#gps").textContent="Location tagged ✓ ("+POS.lat+", "+POS.lng+", within "+POS.acc+" m)";},
+    ()=>{$("#gps").textContent="Location not allowed. Turn on location and press the button again.";},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+}
+$("#btnGps").onclick=getGps;
+
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(1024,im.width),h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);res(c.toDataURL("image/jpeg",0.6));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+const mob10=s=>/^[6-9]\d{9}$/.test(s);
+
+function collect(){
+  const site=TYPE==="Site visit",call=!site||$("#sCall").checked;
+  const a={uid:uid(),at:Date.now(),type:TYPE,id:CUR.id,cname:CUR.name,mobile:CUR.mobile,ss:CUR.ss,feeder:CUR.feeder,os:CUR.os,
+    remarks:v("fRemarks"),callDone:call?"Yes":"No"};
+  if(site){
+    a.siteStatus=$("#sStatus").value;
+    if(a.siteStatus==="PAID")a.paid=v("sPaid");
+    if(/Promised|Needs time/.test(a.siteStatus))a.promise=v("sPromise");
+    a.newMobile=v("tMobile");a.father=v("tFather");a.village=v("tVillage");
+    if(POS){a.lat=POS.lat;a.lng=POS.lng;a.tagged="Yes";}else a.tagged="No";
+    if(a.newMobile&&!mob10(a.newMobile))return "Correct mobile number must be 10 digits";
+  }
+  if(call){
+    a.mobStatus=$("#cMob").value;
+    if(a.mobStatus==="Wrong number"){const n=v("cNewMob");if(n&&!mob10(n))return "Correct mobile number must be 10 digits";if(n)a.newMobile=n;}
+    if(/^Correct/.test(a.mobStatus)){
+      a.outcome=$("#cOut").value;a.talk=v("cTalk");
+      if(/Will pay|Needs time/.test(a.outcome)){a.promise=v("cPromise")||a.promise||"";a.promAmt=v("cPromAmt");}
+      if(a.outcome==="Needs time")a.timeNeeded=$("#cTime").value;
+      if($("#cBill").checked){a.billIssue="Yes";a.billType=$("#cBillType").value;a.billDetail=v("cBillDet");}else a.billIssue="No";
+      if(a.outcome==="Billing issue"&&!a.billDetail)return "Write the billing issue details";
+      if(a.outcome==="Will pay"&&!a.promise)return "Enter the date by which the consumer will pay";
+    }
+  }
+  a.status=site?a.siteStatus:(/^Correct/.test(a.mobStatus)?a.outcome:a.mobStatus);
+  if(a.status==="Other"&&!a.remarks&&!a.talk)return "Write remarks for 'Other'";
+  return a;
+}
+
+$("#btnSubmit").onclick=async()=>{
+  if(!CUR){toast("Choose a consumer first");return;}
+  const atr=collect();if(typeof atr==="string"){toast(atr);return;}
+  const f=TYPE==="Site visit"&&$("#fPhoto").files&&$("#fPhoto").files[0];
+  if(f){try{atr.photo=await shrink(f);}catch(e){}}
+  $("#btnSubmit").disabled=true;
+  try{await api("submit",{atr});remember(atr,"Sent");toast("ATR sent ✓");done();}
+  catch(e){
+    if(e.server){toast(e.message);}
+    else{const q=LS.get("gatr-queue",[]);q.push(atr);if(!LS.set("gatr-queue",q)){delete atr.photo;q[q.length-1]=atr;LS.set("gatr-queue",q);}
+      remember(atr,"Waiting");toast("Network busy or no internet. ATR saved on phone, will send automatically.");done();}
+  }finally{$("#btnSubmit").disabled=false;}
+};
+function done(){CUR=null;$("#cCard").hidden=true;$("#fCard").hidden=true;paintQueue();window.scrollTo({top:0,behavior:"smooth"});}
+
+/* ----- offline queue ----- */
+function paintQueue(){const n=LS.get("gatr-queue",[]).length;$("#queueMsg").hidden=!n;$("#queueMsg").textContent=n+" ATR"+(n>1?"s are":" is")+" waiting on this phone and will be sent when internet is back.";}
+let flushing=false;
+async function flush(){
+  if(flushing||!USER||!CONNECTED)return;const q=LS.get("gatr-queue",[]);if(!q.length)return;flushing=true;
+  try{while(q.length){await api("submit",{atr:q[0]},1);remember(q[0],"Sent");q.shift();LS.set("gatr-queue",q);await wait(300+Math.random()*700);}toast("Waiting ATRs sent ✓");}
+  catch(e){if(e.server&&/required/.test(e.message)){q.shift();LS.set("gatr-queue",q);}}
+  finally{flushing=false;paintQueue();}
+}
+window.addEventListener("online",flush);setInterval(flush,60000);
+
+/* ----- my ATRs: kept on this phone, no server call ----- */
+function remember(a,state){const L=LS.get("gatr-sent",[]).filter(x=>x.uid!==a.uid&&Date.now()-x.at<2*86400e3);
+  L.unshift({uid:a.uid,at:a.at,id:a.id,cname:a.cname,type:a.type,status:a.status,remarks:a.remarks||a.talk||"",state});LS.set("gatr-sent",L.slice(0,300));}
+function loadMine(){
+  const box=$("#mine"),L=LS.get("gatr-sent",[]).filter(x=>Date.now()-x.at<2*86400e3);
+  const cls=s=>/PAID|Already paid/.test(s)?"good":/THEFT|PD|TD|Refused|Wrong/.test(s)?"bad":/Promised|Will pay|Needs time/.test(s)?"amb":"";
+  const tm=t=>{const d=new Date(t);return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});};
+  box.innerHTML=L.map(a=>'<div class="item"><div class="t">'+esc(a.cname)+' · '+esc(a.id)+(a.state==="Waiting"?' <span class="pill amb">Waiting to send</span>':'')+'</div><div class="s">'+esc(tm(a.at))+' · '+esc(a.type)+': <span class="pill '+cls(a.status)+'">'+esc(a.status)+'</span>'+(a.remarks?" · "+esc(a.remarks):"")+'</div></div>').join("")||'<div class="muted">No ATR from this phone in the last 2 days.</div>';
+}
+$("#btnList").onclick=()=>loadList(true);
+
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+syncSite();syncCall();$("#bSite").hidden=false;show();flush();loadList(false);
+})();
+</script>
+</body>
+</html>

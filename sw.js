@@ -1,6 +1,6 @@
 // Colonelganj ATR service worker: always tries the network first (so updates reach phones),
 // falls back to the saved copy when there is no signal.
-const CACHE = "colonelganj-atr-v3";
+const CACHE = "colonelganj-atr-v15";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

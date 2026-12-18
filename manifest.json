@@ -1,13 +1,13 @@
 {
-  "name": "Colonelganj ATR",
-  "short_name": "Colonelganj",
+  "name": "Colonelganj Field ATR",
+  "short_name": "Field ATR",
   "description": "EDD Colonelganj field ATR (site visit and calling)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eef2f0",
-  "theme_color": "#0d6b57",
+  "background_color": "#eef1f7",
+  "theme_color": "#24427a",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
